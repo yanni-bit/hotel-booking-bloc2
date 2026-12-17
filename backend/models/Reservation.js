@@ -491,22 +491,6 @@ class Reservation {
   }
 
   /**
-   * Enregistre le paiement d'une réservation : statut 1 vers statut 2.
-   *
-   * Réservée au client propriétaire. Contrairement à updateStatus(), qui
-   * accepte n'importe quel statut et reste donc réservée à l'administration,
-   * cette méthode ne connaît qu'une seule transition. Un client ne peut pas
-   * déclarer sa réservation « Terminée » ni « Refusée ».
-   *
-   * Deux raisons de refuser :
-   *   1. la réservation n'existe pas ou appartient à quelqu'un d'autre ;
-   *   2. elle n'est plus au statut 1 (déjà payée, annulée, terminée).
-   *
-   * @param {number} reservationId - ID de la réservation
-   * @param {number} userId - ID de l'utilisateur, issu du jeton signé
-   * @param {function} callback - Fonction de rappel (err, result)
-   */
-  /**
    * Renvoie les periodes pendant lesquelles une chambre est immobilisee.
    *
    * Complement du controle de chevauchement fait a la creation : celui-ci
@@ -662,6 +646,22 @@ class Reservation {
     });
   }
 
+  /**
+   * Enregistre le paiement d'une réservation : statut 1 vers statut 2.
+   *
+   * Réservée au client propriétaire. Contrairement à updateStatus(), qui
+   * accepte n'importe quel statut et reste donc réservée à l'administration,
+   * cette méthode ne connaît qu'une seule transition. Un client ne peut pas
+   * déclarer sa réservation « Terminée » ni « Refusée ».
+   *
+   * Deux raisons de refuser :
+   *   1. la réservation n'existe pas ou appartient à quelqu'un d'autre ;
+   *   2. elle n'est plus au statut 1 (déjà payée, annulée, terminée).
+   *
+   * @param {number} reservationId - ID de la réservation
+   * @param {number} userId - ID de l'utilisateur, issu du jeton signé
+   * @param {function} callback - Fonction de rappel (err, result)
+   */
   static markAsPaid(reservationId, userId, callback) {
     // Étape 1 : vérifier la propriété et le statut actuel
     const checkQuery = `
